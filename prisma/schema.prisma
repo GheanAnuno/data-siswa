@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Siswa {
+  id              Int      @id @default(autoincrement())
+  namaLengkap     String
+  nism            String   @unique
+  nisn            String   @unique
+  nik             String
+  tempatLahir     String
+  tanggalLahir    DateTime
+  tingkatRombel   String
+  umur            Int
+  status          String
+  jenisKelamin    String
+  alamat          String
+  noTelepon       String
+  kebutuhanKhusus String
+  disabilitas     String
+  nomorKipPip     String
+  namaAyah        String
+  namaIbu         String
+  nomorKK         String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("siswa")
+}
+
+model Guru {
+  id                  Int      @id @default(autoincrement())
+  namaLengkap         String
+  nik                 String   @unique
+  nuptk               String?  @unique
+  pegid               String?
+  npk                 String?
+  jenisKelamin        String
+  tempatLahir         String
+  tanggalLahir        DateTime
+  umur                Int?
+  alamat              String?
+  kualifikasiAkademik String
+  tahunLulus          Int?
+  statusSertifikasi   String?
+  tahunSertifikasi    Int?
+  statusImpasing      String?
+  nrg                 String?
+  tmt                 String?
+  noSkAwal            String?
+  masaKerja           String?
+  tugasTambahan       String?
+  nomorHandphone      String
+  email               String
+  noRekening          String?
+  namaIbuKandung      String?
+  status              String   @default("Aktif")
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@map("guru")
+}
